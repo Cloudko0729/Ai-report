@@ -1,6 +1,6 @@
 # AI 新知週報
 
-每週 AI 工具/模型/產業動態彙整，結合 Claude WebSearch 研究、NotebookLM 來源摘要、Codex QA 審核，產出 Markdown 與 HTML 雙格式。
+每週 AI 工具/模型/產業動態彙整，結合 Claude WebSearch 研究、Codex 獨立交叉查證、NotebookLM 簡報與 podcast，產出 Markdown 與 HTML 雙格式。
 
 ## 目錄
 
@@ -32,7 +32,7 @@
 | W21 | 2026-05-11 ~ 2026-05-18 | vLLM v0.21.0 重量級 inference 更新 | [.md](reports/2026-W21/2026-W21.md) ｜ [.html](reports/2026-W21/2026-W21.html) |
 | W20 | 2026-05-06 ~ 2026-05-13 | Anthropic Agent "Dreaming" 機制、Managed Agents sub-agent delegation beta | [.md](reports/2026-W20/2026-W20.md) ｜ [.html](reports/2026-W20/2026-W20.html) |
 
-每個週次資料夾內，除主報告（`.md` / `.html`）外，亦附帶 NotebookLM 來源摘要（`-youtube.md`）與結構化簡報文件（`-briefing.md`，若有產出）。
+每個週次資料夾內，除主報告（`.md` / `.html`）外，亦附帶 NotebookLM 結構化簡報文件（`-briefing.md`）與 podcast 音檔（`podcast_w{N}.m4a`）。W34 以前部分週次另有 YouTube 來源摘要（`-youtube.md`）；自 W44 起不再固定蒐集 YouTube 來源（W35~W43 皆無合格影片）。
 
 ## 深度分析（非週次）
 
@@ -47,5 +47,5 @@
 
 - **蒐集：** Claude WebSearch
 - **撰寫：** Claude
-- **YouTube 來源摘要 / 結構化簡報：** NotebookLM
-- **QA 審核：** Codex
+- **結構化簡報 / podcast：** NotebookLM（以週報正文為來源）
+- **查證：** Codex 獨立交叉比對
