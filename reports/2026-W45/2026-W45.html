@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 新知週報 2026-W45</title>
+<style>
+  :root {
+    --bg: #f8f9fa; --surface: #ffffff; --border: #e2e8f0;
+    --text: #1a202c; --muted: #718096;
+    --accent: #3b82f6; --accent-bg: #eff6ff; --accent-border: #bfdbfe;
+    --green: #059669; --green-bg: #ecfdf5;
+    --amber: #d97706; --amber-bg: #fffbeb;
+    --purple: #7c3aed; --purple-bg: #f5f3ff;
+    --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+    --tag-bg: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .report-header {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  .report-header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-tag { background: var(--tag-bg); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
+  .meta-tag strong { color: var(--text); }
+  .meta-tag.urgent { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); font-weight: 600; }
+  .meta-tag.info { background: var(--accent-bg); color: #1e40af; border: 1px solid var(--accent-border); font-weight: 600; }
+  .meta-tag.success { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; font-weight: 600; }
+
+  .thesis {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 32px;
+    color: #cbd5e1; font-size: 14px; line-height: 1.8;
+  }
+  .thesis strong { color: #f1f5f9; }
+  .thesis .label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+  .thesis .tl { display: block; margin-top: 8px; padding-left: 12px; border-left: 2px solid #3b82f6; }
+
+  section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 1.1rem; font-weight: 700; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .highlight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 8px;
+    padding: 20px 24px; margin-bottom: 16px;
+  }
+  .highlight-card.urgent-card { border-left-color: var(--red); background: #fff8f8; }
+  .highlight-card.new-card { border-left-color: var(--green); background: #f0fdf4; }
+  .highlight-card.codex-card { border-left-color: var(--purple); background: var(--purple-bg); }
+  .highlight-card.amber-card { border-left-color: var(--amber); background: var(--amber-bg); }
+  .highlight-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .highlight-card p { margin-bottom: 8px; }
+  .highlight-card ul { padding-left: 20px; margin-bottom: 8px; }
+  .highlight-card li { margin-bottom: 4px; }
+  .significance {
+    background: var(--accent-bg); border: 1px solid var(--accent-border);
+    border-radius: 6px; padding: 10px 14px; font-size: 13.5px; margin-top: 12px; color: #1e40af;
+  }
+  .significance::before { content: "💡 對你的意義："; font-weight: 600; }
+  .claim-box {
+    background: #f0fdf4; border-left: 3px solid var(--green);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px;
+  }
+  .dispute-box {
+    background: var(--amber-bg); border-left: 3px solid var(--amber);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #92400e;
+  }
+  .quote-box {
+    background: #fff; border-left: 3px solid var(--red);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #7f1d1d;
+  }
+  .fix-box {
+    background: #f5f3ff; border-left: 3px solid var(--purple);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #4c1d95;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); }
+  th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  tr.urgent-row td { background: #fff8f8; }
+  tr.new-row td { background: #f0fdf4; }
+  code { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: #d63384; }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .cat-card h4 { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .cat-card.danger h4 { color: var(--red); }
+  .cat-card.method h4 { color: var(--green); }
+  .cat-card ul { padding-left: 16px; }
+  .cat-card li { font-size: 13.5px; margin-bottom: 5px; }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-size: 14px; }
+  .checklist li::before { content: "☐"; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+
+  .deep-dive-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .deep-dive-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .deep-dive-card .label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .deep-dive-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .deep-dive-card p { font-size: 13.5px; color: #4a5568; }
+
+  .yt-note { font-size: 13px; color: #92400e; background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 14px 18px; line-height: 1.75; }
+
+  /* ── 廣播播放器 ── */
+  .podcast-player {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 12px; padding: 24px 28px; margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .podcast-header { display: flex; align-items: center; gap: 14px; }
+  .podcast-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .podcast-meta { flex: 1; }
+  .podcast-meta h3 { color: #f1f5f9; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .podcast-meta p { color: #64748b; font-size: 12.5px; }
+  .podcast-player audio { width: 100%; height: 36px; border-radius: 6px; outline: none; accent-color: #3b82f6; }
+  .podcast-player audio::-webkit-media-controls-panel { background: #1e293b; }
+  .podcast-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px; letter-spacing: 0.04em;
+  }
+
+  .run-log { background: #0f172a; border-radius: 8px; padding: 16px 20px; margin-top: 36px; }
+  .run-log-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .run-log p { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; color: #94a3b8; line-height: 1.8; }
+  .run-log p span.done { color: #34d399; }
+  .run-log p span.pending-log { color: #fbbf24; }
+  strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="podcast-player">
+    <div class="podcast-header">
+      <div class="podcast-icon">🎙</div>
+      <div class="podcast-meta">
+        <h3>本週 AI 新知廣播 — 2026-W45</h3>
+        <p>NotebookLM Audio Overview ｜ 雙主持人深入對談 ｜ 繁中</p>
+      </div>
+      <span class="podcast-tag">🎧 AI 生成</span>
+    </div>
+    <audio controls preload="metadata">
+      <source src="podcast_w45.m4a" type="audio/mp4">
+      您的瀏覽器不支援 audio 標籤。
+    </audio>
+  </div>
+  <div class="report-header">
+    <h1>AI 新知週報 2026-W45</h1>
+    <div class="meta">
+      <span class="meta-tag"><strong>期間</strong> 2026-10-31 ~ 2026-11-06（11-14 截稿）</span>
+      <span class="meta-tag"><strong>蒐集</strong> Claude WebSearch</span>
+      <span class="meta-tag"><strong>查證</strong> Codex 獨立交叉比對（25 組，W45／W46 合併）</span>
+      <span class="meta-tag urgent">🚦 OpenAI 速限</span>
+      <span class="meta-tag info">📄 S-1/A 門檻</span>
+      <span class="meta-tag success">🐧 948 個 Linux 漏洞</span>
+    </div>
+  </div>
+  <div class="thesis">
+    <span class="label">本週主線</span>
+    <strong>本週主線：AI 公司一邊說「要慢下來」，一邊交出「已經快到門檻」的數字。</strong>
+    <span class="tl"><strong>11-01</strong>　Axios 揭露 OpenAI 要在國會跛腳鴨會期推動前沿 AI 的<strong>強制「速限」</strong>。</span>
+    <span class="tl"><strong>11-02</strong>　Anthropic 第一份 <strong>S-1/A</strong> 新增風險揭露：依內部預期，可能「<strong>即將達到</strong>」RSP 的 AI 研發加速門檻。</span>
+    <span class="tl"><strong>11-05</strong>　<strong>METR</strong> 對 Anthropic 的評估：能力進展速度約是 2025 年 10 月前的 <strong>1.9 倍</strong>。</span>
+    <span class="tl">同週還有：OpenAI 用 <strong>GPT-6 Cyber</strong> 在 Linux 核心找到 <strong>948 個獨立本地提權漏洞</strong>（11-04／11-05）、美國期中選舉（11-03）、中國發改委表態加速制定<strong>綜合性 AI 法</strong>（11-03）、Kimi K3.1 Pro 開放權重（11-04 UTC）。</span>
+  </div>
+
+  <section>
+    <div class="section-title"><span>🔥</span> 本週最值得注意</div>
+    <div class="highlight-card urgent-card">
+      <h3>1. 🚦 OpenAI 要國會立「速限」（11-01，Axios）</h3>
+      <p>Axios 11-01 獨家：OpenAI 計畫在 <strong>11-09 開始的跛腳鴨會期</strong>推動政策方案，由全球事務長 <strong>Chris Lehane</strong> 主導，分四部分：</p>
+      <ul>
+        <li><strong>前沿安全</strong>（對最強系統的強制安全措施，即所謂「速限」）</li>
+        <li><strong>資料中心</strong></li>
+        <li><strong>經濟機會</strong></li>
+        <li><strong>國際合作</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：目前是<strong>倡議</strong>，不是法案，更沒有通過；「誰來訂速限」報導未說明。9 月 OpenAI 曾問國會「協調放慢」會不會觸犯反托拉斯法，這次是把同一方向推向立法。</div>
+    </div>
+    <div class="highlight-card urgent-card">
+      <h3>2. 📄 Anthropic S-1/A 第一修訂：研發加速門檻「可能即將達到」（11-02）</h3>
+      <ul>
+        <li><strong>11-02</strong> 申報 Amendment No. 1（原始 S-1 是 10-26）</li>
+        <li>新增風險文字：依公司對<strong>未來模型</strong>的內部預期，可能「<em>may imminently meet</em>」<strong>Responsible Scaling Policy v3.4</strong>（07-08 生效）的 AI 研發加速門檻；當時<strong>尚未指定任何現有模型</strong>超過門檻</li>
+        <li>同一份文件也把「用 AI 加速 AI 研發」的閉環列為<strong>結構性優勢</strong>——優勢和風險是同一件事</li>
+        <li>這一版<strong>股數與價格區間仍留白</strong>（價格在 11-10 第二修訂才出現，見 W46）</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：這是「AI 研發加速能力門檻」，不能翻成「已完成自主遞迴自我改進（RSI）」。TechCrunch 標題寫「very close to RSI」，比原文更強烈。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>3. 📈 METR：Anthropic 能力進展速度約 1.9 倍（11-05）</h3>
+      <p>METR 在 <strong>08-12 ~ 10-29</strong> 對 Anthropic 做了高存取權限評估，11-05 公布：</p>
+      <ul>
+        <li>在「規格明確的任務」上，能力指標改善速度約是 <strong>2025 年 10 月前的 1.9 倍</strong>（95% 信賴區間 <strong>1.5–2.8 倍</strong>）</li>
+        <li>METR <strong>主觀估計</strong>約 <strong>80%</strong> 的加速來自 Anthropic 內部廣泛使用 AI 工具，而不是單純加大訓練算力</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：1.9 倍是「能力指標隨時間進步的速率」，不是「每位研究員生產力 1.9 倍」；80% 是主觀判斷，不是因果實驗分解。</div>
+      <div class="significance"><strong>這三件事放在一起看</strong>：OpenAI 要求立法限速、Anthropic 在招股書承認可能快到門檻、第三方評估機構量出「進步速度大約翻倍」——三件事在同一週發生。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>4. 🐧 OpenAI：GPT-6 Cyber 在 Linux 核心找到 948 個獨立提權漏洞（11-04／11-05）</h3>
+      <p><strong>11-04</strong> 研究文章〈A thousand fewer paths to root〉（實驗在 10 月中旬）：</p>
+      <ul>
+        <li><strong>2,308</strong> 個候選漏洞 → <strong>1,724</strong> 個成功重現 → <strong>1,169</strong> 個可用的提權 exploit，歸併後對應 <strong>948 個獨立本地提權漏洞</strong></li>
+        <li>花費 <strong>1,213,430 美元 API 額度</strong>（約每個漏洞 1,279 美元）</li>
+        <li>同時產生修補候選，交給維護者審查</li>
+        <li>11-04 原文沒寫模型名；<strong>11-05 OpenAI 發布 GPT-6 Cyber 公告</strong>，確認就是這個模型</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：「948」是歸併後的漏洞數，不是 exploit 原始數量；花費只算 API 額度，不含人力。對比：過去一年人工大約發現 20 個 Linux 本地提權漏洞。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>5. 🗳️ 美國期中選舉（11-03）</h3>
+      <ul>
+        <li><strong>民主黨取得下一屆參議院控制權</strong>（AP 11-13：民主黨黨團含合作獨立議員至少 55 席，阿拉斯加未定）</li>
+        <li>南卡參議員選舉：<strong>Annie Andrews</strong> 擊敗被她稱為「Data Center Darline」的 <strong>Darline Graham</strong>（AP 後續快照 51.1% 對 46.6%）——資料中心成了選戰議題</li>
+        <li>時代雜誌（11-04）報導：選民對 AI 資料中心的反感影響了數場關鍵選戰</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：AI super PAC 的勝負統計是 Bloomberg <strong>11-07</strong> 的報導（W46），而且結論和流傳說法不同——見 W46。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>6. 🇨🇳 中國發改委：加速制定綜合性人工智慧法（11-03）</h3>
+      <p>發改委創新和高技術發展司副司長<strong>王若蒙</strong> 11-03 表示，將加快推進人工智慧立法、加速制定<strong>綜合性人工智慧法</strong>，涵蓋全生命週期的安全標準與倫理。</p>
+      <div class="fix-box"><strong>限定</strong>：是立法方向表態，<strong>沒有公布草案或時間表</strong>。同週 <strong>11-06</strong>，全國人大常委會批准《關於成立世界人工智能合作組織的協定》（中國代表 07-16 在上海簽署，11-06 是批准日）。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>7. 🌙 Kimi K3.1 Pro 開放權重（11-04 UTC）</h3>
+      <p>Moonshot 兌現 W44 的承諾：官方貼文 <strong>11-04 16:00 UTC</strong>（台北 11-05 00:00）公開 Hugging Face 權重。</p>
+      <ul>
+        <li><strong>2.8T</strong> 總參數、每 token 約 <strong>104B</strong> 活躍參數（MoE）</li>
+        <li>授權是 <strong>Kimi K3.1-Pro 自訂授權</strong>，不是 MIT／Apache：連續 12 個月營收逾 2,000 萬美元的模型服務業者須另取得商業授權</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>8. 其他</h3>
+      <ul>
+        <li><strong>OpenAI 收購 Pierre Computer Company（11-04）</strong>：Code Storage 等功能將整合進 Codex；金額未公布，<strong>尚待監管核准與交割</strong></li>
+        <li><strong>OpenAI Images 2.6（11-04）</strong>：支援 GIF、官方稱速度快 50%</li>
+        <li><strong>OpenAI 募資（11-06，Bloomberg／Reuters）</strong>：新一輪已完成約 <strong>110 億美元</strong>、估值 <strong>1.25 兆</strong>——是該輪<strong>已完成的部分</strong>，不是整輪結束</li>
+        <li><strong>Anthropic 文字浮水印擴大（11-03）</strong>：官方紀錄新增 Mythos 5、Opus 4.7、Sonnet 4.6；Bedrock 排程 11-10 完成。偵測器仍是 private preview</li>
+        <li><strong>OpenAI 竊聽案（11-06）</strong>：被告 Abdulrahman Alfozan 在舊金山 Peter H. Kang 法官前透過律師<strong>不認罪答辯</strong>——不是定罪</li>
+        <li><strong>xAI 汙染訴訟</strong>：法官 Debra M. Brown <strong>10-30</strong> 駁回 xAI 撤訴動議（10-31 是報導日），案件繼續，不是已判責任</li>
+      </ul>
+    </div>
+    <div class="highlight-card codex-card">
+      <h3>🏛️ 政府／監管視角</h3>
+      <ul>
+        <li><strong>英國網安法案（10-26 ~ 11-02）</strong>：上議院報告階段 <strong>10-26</strong> 通過第 70 號修正案，授權以次級立法處理「AI agent 失去人類監督／控制」導致的網路事件；<strong>11-02 三讀</strong>後回下議院。Clement-Jones 的第 65 號「kill switch」修正案<strong>未付表決</strong>；流傳的「165 票否決」其實是第 41 號「前沿模型事故通報」修正案（95 比 165）</li>
+        <li><strong>白宮 NSTM-6（11-05）</strong>：核酸合成篩檢政策，回應 AI 可能降低生物濫用門檻；聯邦研究經費與採購綁定認證供應商。NIST 標準 90 天、HHS 名單 160 天，<strong>不是發布日立即生效</strong></li>
+        <li><strong>歐盟法院 C-250/25（11-03）</strong>：法務官 Szpunar 意見——聊天機器人即時擷取、重用新聞內容，特定條件下可能侵害出版者權利。<strong>是法務官意見，不是判決</strong></li>
+        <li><strong>Nature AutoDNA（11-04）</strong>：上海交大自主生物分子實驗室，整合 20 多類儀器、11,000 多個操作步驟，特定流程加速 3.2 倍；試劑與維護仍靠人</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🔁</span> 追蹤項目更新</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>W45 狀態</th></tr>
+          <tr><td>ETH 反證審查</td><td>11-01 審查網站開設後續討論；11-02 MIT 團隊後續論文（arXiv 2611.02650）；<strong>無最終結論</strong></td></tr>
+          <tr><td>FTC 要求作證</td><td>10-26 之後無公開後續；OpenAI 高層是否被要求作證未確認</td></tr>
+          <tr><td>五角大廈案全院重審</td><td>政府答覆期限延到 11-13；未見裁定</td></tr>
+          <tr><td>GPU 解鎖</td><td>NVIDIA 無正式回應；RTX 50 仍「Not supported」</td></tr>
+          <tr><td>Kimi 權重</td><td>✅ 11-04 UTC 已公開</td></tr>
+          <tr><td>竊聽案 11-06</td><td>✅ 被告不認罪答辯</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🧰</span> 工具與模型更新速覽</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>日期</th><th>重點</th></tr>
+          <tr><td>OpenAI 速限倡議</td><td>11-01</td><td>Axios 獨家；跛腳鴨會期 11-09 起</td></tr>
+          <tr class="urgent-row"><td><strong>Anthropic S-1/A #1</strong></td><td><strong>11-02</strong></td><td>研發加速門檻「可能即將達到」；價格留白</td></tr>
+          <tr><td>英國網安法案三讀</td><td>11-02</td><td>AI agent 失控條款；回下議院</td></tr>
+          <tr><td>美國期中選舉</td><td>11-03</td><td>民主黨取得參議院</td></tr>
+          <tr><td>中國綜合 AI 法</td><td>11-03</td><td>方向表態，無草案</td></tr>
+          <tr><td>歐盟法院法務官意見</td><td>11-03</td><td>新聞內容；非判決</td></tr>
+          <tr><td>Claude 浮水印擴大</td><td>11-03</td><td>偵測器仍 private preview</td></tr>
+          <tr class="urgent-row"><td><strong>Linux 948 漏洞</strong></td><td><strong>11-04</strong></td><td>GPT-6 Cyber（11-05 確認）</td></tr>
+          <tr><td>OpenAI × Pierre</td><td>11-04</td><td>待交割</td></tr>
+          <tr><td>Images 2.6</td><td>11-04</td><td>GIF、快 50%</td></tr>
+          <tr><td>Kimi K3.1 Pro 權重</td><td>11-04 UTC</td><td>2.8T／104B；自訂授權</td></tr>
+          <tr><td>Nature AutoDNA</td><td>11-04</td><td>自主生物實驗室</td></tr>
+          <tr class="urgent-row"><td><strong>METR 評估</strong></td><td><strong>11-05</strong></td><td>1.9 倍（1.5–2.8）</td></tr>
+          <tr><td>白宮 NSTM-6</td><td>11-05</td><td>核酸篩檢</td></tr>
+          <tr><td>OpenAI 募資</td><td>11-06</td><td>110 億、1.25 兆</td></tr>
+          <tr><td>竊聽案</td><td>11-06</td><td>不認罪答辯</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🗂️</span> 依你背景的分類</div>
+    <div class="cat-card">
+      <h4>⚡ AI Coding Assistant</h4>
+      <ul>
+        <li><strong>Codex 收購 Pierre</strong>：代表 Codex 要有自己的 Git 儲存後端，不只是接你的 GitHub；交割前沒有實際變化</li>
+        <li><strong>Claude 浮水印</strong>：程式碼輸出也在範圍內，但短片段、改寫後偵測力會下降</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🖥️ Local LLM</h4>
+      <ul>
+        <li><strong>Kimi K3.1 Pro</strong> 權重約 1.56TB，是資料中心等級；你的 RTX 5070 Ti 跑不動，參考價值在 API 價格與授權條款</li>
+        <li>授權門檻是「年營收 2,000 萬美元以上的模型服務業者」，個人使用不受影響</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🛡️ 資安 / Agent</h4>
+      <ul>
+        <li><strong>948 個漏洞、每個 1,279 美元</strong>：防禦方用 AI 掃漏洞的成本已經比人工便宜；Linux 每版修補的 CVE 數量會持續暴增，伺服器要更勤更新核心</li>
+        <li><strong>英國把「AI agent 失控」寫進網安法</strong>：是第一個把 agent 事故當成網路事件處理的國會立法，細節留給次級立法</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🎓 方法論</h4>
+      <ul>
+        <li><strong>「即將達到門檻」的依據是對未來模型的預期</strong>，不是現有模型的觀測——讀招股書要看判斷依據</li>
+        <li><strong>1.9 倍是進步速率，不是生產力</strong>；80% 是主觀估計</li>
+        <li><strong>「948 個 exploit」vs.「948 個獨立漏洞」</strong>：歸併前是 1,169 個 exploit</li>
+        <li><strong>kill switch 的 165 票是另一條修正案</strong>：表決數字要對到修正案編號</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>📚</span> 來源</div>
+      <p class="significance"><strong>正文事實依據</strong>：Axios、SEC EDGAR（S-1/A 第一修訂）、Anthropic RSP、TechCrunch、METR 原始評估、OpenAI 官方（A thousand fewer paths to root、GPT-6 Cyber、Pierre、Images 2.6）、AP 選舉結果、Time、新華財經、新華社、Kimi 官方貼文與 Hugging Face 模型卡／授權、Bloomberg、Reuters、Anthropic 官方 release notes 與支援頁、Bloomberg Law、Earthjustice、英國 Hansard 與國會新聞、白宮 NSTM-6 原文、CJEU 官方新聞稿、Nature，以及 <strong>Codex 對 25 組主張的獨立交叉查證</strong>（W45／W46 合併）。</p>
+      <p class="significance"></p>
+      <p class="significance"><code>-briefing.md</code> 以本週報正文為來源產出。</p>
+  </section>
+
+  <section>
+    <div class="section-title"><span>👀</span> 下週觀察清單（W46 已同日產出）</div>
+      <ul>
+        <li>☐ OpenAI 速限方案是否在跛腳鴨會期公開正式文字</li>
+        <li>☐ Anthropic S-1/A 第二修訂：價格區間、上市日</li>
+        <li>☐ 期中選舉 AI PAC 勝負統計</li>
+        <li>☐ 五角大廈案：政府 11-13 答覆後法院是否裁定</li>
+        <li>☐ ETH 審查結論</li>
+      </ul>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🎯</span> 本週與你高度相關的項目</div>
+      <p><strong>A. 「速限」、「門檻」、「1.9 倍」是同一個問題的三個角度</strong></p>
+      <p>公司自己提議限速、招股書承認可能快到門檻、第三方量到進步速度約翻倍。讀到任何一則都要問：依據是現有模型的觀測，還是對未來的預期？</p>
+      <p><strong>B. AI 找漏洞已經是工業規模</strong></p>
+      <p>948 個獨立提權漏洞、120 萬美元。對你的影響：Linux 伺服器的核心更新頻率會越來越高，「很久沒更新但沒出事」的風險在上升。</p>
+      <p><strong>C. 本週沒有補報</strong></p>
+      <p>Codex 第 25 組「清單外事件」找到的白宮 NSTM-6、歐盟法院法務官意見、Nature AutoDNA、中國批准世界人工智能合作組織協定，都已在本週正文；沒有發現前幾週漏報的重大事件。</p>
+  </section>
+
+  <div class="run-log">
+    <div class="run-log-title">run log</div>
+    <p>Claude WebSearch：<span class="done">完成</span>（OpenAI、Anthropic、Google、IPO、ETH、FTC、五角大廈、英國法案、GPU 解鎖、竊聽案、Kimi、METR、期中選舉、中國、歐盟、白宮）<br>
+      Codex 獨立交叉查證：<span class="done">完成</span>（25 組，W45／W46 合併，原文 <code>D:\AI_study\scratch_codex_w45w46.txt</code>）<br>
+      撰寫 .md / .html：<span class="done">完成</span><br>
+      NotebookLM Briefing Doc：<span class="done">完成</span><br>
+      Podcast 音檔：<span class="done">完成</span>（podcast_w45.m4a，<code>--length short</code>）</p>
+    <p><strong>QA 紀錄：</strong> 涵蓋期間 2026-10-31~11-06（repo 自訂週次區塊，接續 W44）。因 11-14 才開始跑，W45 與 W46 同日產出、合併查證；跨週事件（PAC 統計 11-07、S-1/A 第二修訂 11-10）放在 W46。</p>
+    <p><strong>Codex 查證中與 W45 相關的主要修正：</strong><br>
+      1. <strong>OpenAI 速限</strong>：屬實，但是倡議，不是法案<br>
+      2. <strong>S-1/A #1</strong>：「may imminently meet」屬實，依據是對未來模型的預期；RSP v3.4；價格留白；TechCrunch「very close」比原文強烈<br>
+      3. <strong>期中選舉</strong>：「Leading the Future 大多押錯」<strong>不成立</strong>（見 W46）；南卡得票率依 AP 後續快照 51.1% 對 46.6%；參院席次未最終定案<br>
+      4. <strong>Linux 漏洞</strong>：948 是歸併後的獨立漏洞數，exploit 原始數 1,169；模型名由 11-05 官方公告確認為 GPT-6 Cyber<br>
+      5. <strong>Kimi 權重</strong>：11-04 與 11-05 是時區差；自訂授權<br>
+      6. <strong>METR</strong>：1.9 倍是進展速率；80% 是主觀估計<br>
+      7. <strong>OpenAI 募資</strong>：是已完成的部分，不是整輪<br>
+      8. <strong>英國法案</strong>：kill switch（第 65 號）<strong>沒有付表決</strong>；165 票是第 41 號修正案<br>
+      9. <strong>xAI 汙染案</strong>：裁定日是 10-30，10-31 是報導日<br>
+      10. <strong>竊聽案</strong>：11-06 確有開庭，是不認罪答辯</p>
+  </div>
+
+</div>
+</body>
+</html>
