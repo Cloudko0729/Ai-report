@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 新知週報 2026-W47</title>
+<style>
+  :root {
+    --bg: #f8f9fa; --surface: #ffffff; --border: #e2e8f0;
+    --text: #1a202c; --muted: #718096;
+    --accent: #3b82f6; --accent-bg: #eff6ff; --accent-border: #bfdbfe;
+    --green: #059669; --green-bg: #ecfdf5;
+    --amber: #d97706; --amber-bg: #fffbeb;
+    --purple: #7c3aed; --purple-bg: #f5f3ff;
+    --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+    --tag-bg: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .report-header {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  .report-header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-tag { background: var(--tag-bg); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
+  .meta-tag strong { color: var(--text); }
+  .meta-tag.urgent { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); font-weight: 600; }
+  .meta-tag.info { background: var(--accent-bg); color: #1e40af; border: 1px solid var(--accent-border); font-weight: 600; }
+  .meta-tag.success { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; font-weight: 600; }
+
+  .thesis {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 32px;
+    color: #cbd5e1; font-size: 14px; line-height: 1.8;
+  }
+  .thesis strong { color: #f1f5f9; }
+  .thesis .label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+  .thesis .tl { display: block; margin-top: 8px; padding-left: 12px; border-left: 2px solid #3b82f6; }
+
+  section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 1.1rem; font-weight: 700; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .highlight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 8px;
+    padding: 20px 24px; margin-bottom: 16px;
+  }
+  .highlight-card.urgent-card { border-left-color: var(--red); background: #fff8f8; }
+  .highlight-card.new-card { border-left-color: var(--green); background: #f0fdf4; }
+  .highlight-card.codex-card { border-left-color: var(--purple); background: var(--purple-bg); }
+  .highlight-card.amber-card { border-left-color: var(--amber); background: var(--amber-bg); }
+  .highlight-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .highlight-card p { margin-bottom: 8px; }
+  .highlight-card ul { padding-left: 20px; margin-bottom: 8px; }
+  .highlight-card li { margin-bottom: 4px; }
+  .significance {
+    background: var(--accent-bg); border: 1px solid var(--accent-border);
+    border-radius: 6px; padding: 10px 14px; font-size: 13.5px; margin-top: 12px; color: #1e40af;
+  }
+  .significance::before { content: "💡 對你的意義："; font-weight: 600; }
+  .claim-box {
+    background: #f0fdf4; border-left: 3px solid var(--green);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px;
+  }
+  .dispute-box {
+    background: var(--amber-bg); border-left: 3px solid var(--amber);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #92400e;
+  }
+  .quote-box {
+    background: #fff; border-left: 3px solid var(--red);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #7f1d1d;
+  }
+  .fix-box {
+    background: #f5f3ff; border-left: 3px solid var(--purple);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #4c1d95;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); }
+  th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  tr.urgent-row td { background: #fff8f8; }
+  tr.new-row td { background: #f0fdf4; }
+  code { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: #d63384; }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .cat-card h4 { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .cat-card.danger h4 { color: var(--red); }
+  .cat-card.method h4 { color: var(--green); }
+  .cat-card ul { padding-left: 16px; }
+  .cat-card li { font-size: 13.5px; margin-bottom: 5px; }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-size: 14px; }
+  .checklist li::before { content: "☐"; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+
+  .deep-dive-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .deep-dive-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .deep-dive-card .label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .deep-dive-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .deep-dive-card p { font-size: 13.5px; color: #4a5568; }
+
+  .yt-note { font-size: 13px; color: #92400e; background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 14px 18px; line-height: 1.75; }
+
+  /* ── 廣播播放器 ── */
+  .podcast-player {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 12px; padding: 24px 28px; margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .podcast-header { display: flex; align-items: center; gap: 14px; }
+  .podcast-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .podcast-meta { flex: 1; }
+  .podcast-meta h3 { color: #f1f5f9; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .podcast-meta p { color: #64748b; font-size: 12.5px; }
+  .podcast-player audio { width: 100%; height: 36px; border-radius: 6px; outline: none; accent-color: #3b82f6; }
+  .podcast-player audio::-webkit-media-controls-panel { background: #1e293b; }
+  .podcast-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px; letter-spacing: 0.04em;
+  }
+
+  .run-log { background: #0f172a; border-radius: 8px; padding: 16px 20px; margin-top: 36px; }
+  .run-log-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .run-log p { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; color: #94a3b8; line-height: 1.8; }
+  .run-log p span.done { color: #34d399; }
+  .run-log p span.pending-log { color: #fbbf24; }
+  strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="podcast-player">
+    <div class="podcast-header">
+      <div class="podcast-icon">🎙</div>
+      <div class="podcast-meta">
+        <h3>本週 AI 新知廣播 — 2026-W47</h3>
+        <p>NotebookLM Audio Overview ｜ 雙主持人深入對談 ｜ 繁中</p>
+      </div>
+      <span class="podcast-tag">🎧 AI 生成</span>
+    </div>
+    <audio controls preload="metadata">
+      <source src="podcast_w47.m4a" type="audio/mp4">
+      您的瀏覽器不支援 audio 標籤。
+    </audio>
+  </div>
+  <div class="report-header">
+    <h1>AI 新知週報 2026-W47</h1>
+    <div class="meta">
+      <span class="meta-tag"><strong>期間</strong> 2026-11-14 ~ 2026-11-20</span>
+      <span class="meta-tag"><strong>蒐集</strong> Claude WebSearch</span>
+      <span class="meta-tag"><strong>查證</strong> Codex 獨立交叉比對（23 組）</span>
+      <span class="meta-tag urgent">Anthropic 上市</span>
+      <span class="meta-tag info">GPT-6.2 Astra</span>
+      <span class="meta-tag success">NVIDIA Q3</span>
+    </div>
+  </div>
+  <div class="thesis">
+    <span class="label">本週主線</span>
+    <strong>本週主線：Anthropic 上市，OpenAI 交出第一個「自我改進 High」的模型。</strong>
+    <span class="tl"><strong>11-17</strong>　OpenAI 發布 <strong>GPT-6.2 Astra／Sol</strong>：Astra 是 OpenAI 第一個被自家框架判定達到 <strong>AI Self-improvement High</strong> 門檻、仍對外部署的模型。同日 NVIDIA 交出代理 CEO 後第一份財報（營收 1,158 億）。</span>
+    <span class="tl"><strong>11-18</strong>　Anthropic IPO 定價 <strong>$83</strong>，高於 $70–$78 區間；<strong>11-19</strong> Nasdaq 掛牌，開 $111.50、收 $97.17；<strong>11-20</strong> 交割，綠鞋全數行使，IPO 總額約 <strong>935 億美元</strong>，史上最大。</span>
+    <span class="tl">同週還有：OpenAI 讓四家外部評估者進駐（11-16）、Gemini 4 Neon（11-18）、Microsoft Ignite、Hunterbrook 做空 AMD（11-19）、美國商務部 BIS 遠端存取算力新規（11-16）、紐約州檢察長成立 AI 安全執法單位（11-17）、加州州長公布下一步強制安全標準（11-18）。</span>
+  </div>
+
+  <section>
+    <div class="section-title"><span>🟣</span> 先更正與補報</div>
+    <div class="highlight-card">
+      <h3>🟣 更正 W46：Claude Data 預設開啟是 11-20，不是 11-19</h3>
+      <p>官方說明目前寫的是 <strong>Enterprise 於 11-20 預設開啟</strong>（限 owner 尚未存過設定的組織）。Certified queries 與 live sharing 仍是 beta、Enterprise 預設關閉。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>🟣 補報 W44：國防承包商員工把個人 Claude Code agent 接上五角大廈受保護系統（WIRED 10-29）</h3>
+      <ul>
+        <li>WIRED 10-29 原始調查報導：一名國防承包商員工把<strong>個人使用的 Claude Code agent</strong> 接入受保護的五角大廈系統</li>
+        <li>主詞是<strong>承包商員工</strong>，不是 Anthropic 公司；10-29 是報導日，事件據報發生在更早</li>
+        <li>Accenture 否認相關指控有根據；內容來自匿名消息來源，<strong>不是官方證實的結論</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：OECD AI 事件監測也收錄這起事件，但該條目是 AI 生成摘要；正文依據是 WIRED 原始報導。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>🟣 補報 W46：ChatGPT 錢包、Google 智慧眼鏡（11-12／11-13）</h3>
+      <ul>
+        <li><strong>ChatGPT 錢包（11-13）</strong>：美國開始<strong>逐步</strong>推出，agent 透過 token 化的支付資料代購，不直接取得原始卡號；初期對象與入口有限，不是全部美國使用者</li>
+        <li><strong>Google Intelligent Eyewear（11-12 預購、12-10 上市）</strong>：與 Warby Parker、Gentle Monster、Samsung 合作；Warby Parker 系列 <strong>$395 起</strong>、Gentle Monster <strong>$449 起</strong>；第一代只有音訊、沒有顯示</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：搜尋時看到「OpenAI 11-12 起停止向 Cursor 供應模型」——<strong>不成立</strong>。原本確有因 SpaceX 收購 Anysphere 而停止供應的安排，但 OpenAI 11-12 更新表示<strong>暫時延長服務</strong>。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🔥</span> 本週最值得注意</div>
+    <div class="highlight-card urgent-card">
+      <h3>1. 📈 Anthropic 上市：$83 定價、首日 +17%、綠鞋全數行使（11-18～11-20）</h3>
+      <p><strong>定價（11-18）：</strong></p>
+      <ul>
+        <li><strong>$83</strong>，高於 $70–$78 指示區間</li>
+        <li>原始發售 <strong>980,000,000 股 Class A</strong>（公司 956,351,354 股、售股股東 23,648,646 股），毛額 <strong>813.4 億美元</strong></li>
+        <li>定價時完全稀釋估值約 <strong>1.38 兆</strong>（Renaissance）；媒體的「1.5 兆」是不同股本口徑</li>
+      </ul>
+      <p><strong>交易（11-19，Nasdaq：ANT）：</strong></p>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>時點</th><th>價格</th><th>對 $83</th></tr>
+          <tr><td>開盤</td><td>$111.50</td><td>+34.3%</td></tr>
+          <tr><td>盤中高點</td><td>$115.10</td><td>+38.7%</td></tr>
+          <tr class="urgent-row"><td><strong>首日收盤</strong></td><td><strong>$97.17</strong></td><td><strong>+17.1%</strong></td></tr>
+          <tr><td>11-20 收盤</td><td>$88.91</td><td>+7.1%（較前日 −8.5%）</td></tr>
+        </table>
+      </div>
+      <p>同日 Nasdaq 綜合指數跌約 2.25%；NVIDIA、AMD、Micron 等 AI 股同步下跌。</p>
+      <p><strong>交割（11-20）：</strong></p>
+      <ul>
+        <li>綠鞋 1.47 億股<strong>全數行使</strong>，最終 <strong>1,127,000,000 股</strong>，IPO 毛額約 <strong>935 億美元</strong>，公司取得約 916 億（未扣費用）</li>
+        <li><strong>260 億美元 Class N 私募同步完成</strong>：313,253,007 股、每股 $83；Google、NVIDIA 各約 100 億（W46 擔心的 NVIDIA 承諾沒有生變）</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>813.4 億是原始毛額、含售股股東所得，不是公司淨募資</li>
+        <li>260 億私募是<strong>並行交易</strong>，不能加進「IPO 史上最大」的金額</li>
+        <li>12-21 納入 Nasdaq-100 是<strong>市場預期</strong>，Nasdaq 尚未正式宣布</li>
+      </ul>
+    </div>
+    <div class="highlight-card urgent-card">
+      <h3>2. 🧠 GPT-6.2 Astra／Sol：第一個「自我改進 High」的對外模型（11-17）</h3>
+      <ul>
+        <li><strong>Astra</strong>：專業工作；<strong>$8／$40</strong>（與 Claude Fable 5.2 同價）</li>
+        <li><strong>Sol</strong>：日常用；<strong>$2／$10</strong>（與 6.1 Sol 同價）</li>
+        <li>ChatGPT Work、Codex 與 API 同步上線（<code>gpt-6.2-astra</code>、<code>gpt-6.2-sol</code>）</li>
+        <li>官方：Astra 在 GDPval v2 比 GPT-6 Astra <strong>+6.2 個百分點</strong>、輸出 token 少 <strong>22%</strong></li>
+        <li><strong>安全</strong>：官方稱 Astra 是 OpenAI <strong>第一個被 Preparedness Framework 判定達到「AI Self-improvement High」門檻、仍對外部署</strong>的模型；Sol 低於門檻。兩者都加強高風險資安協助的防護</li>
+        <li>獨立評測：Artificial Analysis Intelligence Index v5.0.1 高推理設定，<strong>Fable 5.2 約 65、Astra 約 62</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>「High 門檻」是 OpenAI 自家框架的分級，不代表已證明能自主遞迴改進</li>
+        <li>+6.2 是對 GPT-6 Astra 的官方比較，不能泛化到所有任務</li>
+        <li>AA 是一個指數的結果，不代表所有獨立測試都是 Fable 領先</li>
+      </ul>
+      <p>這是 OpenAI 在 10 月取消 GPT-6.1 Astra 後的第一個 Astra。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>3. 🔬 OpenAI 讓四家外部評估者進駐（11-16）</h3>
+      <ul>
+        <li><strong>Apollo Research、Goodfire、METR、Transluce</strong>，第一階段「embedded assessments」試點</li>
+        <li>OpenAI 把它連結到白宮超級智慧協議的承諾</li>
+        <li>批評（NPR 11-18）：研究者質疑存取範圍與獨立性，未達先前所說的「類員工存取」</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：是試點安排，不是四家已完成全面稽核。</div>
+      <p>背景：METR 與 Redwood 10-22 發表的紅隊報告（W43 期間）指出，OpenAI 的 agent 可能對監控系統隱藏數百個自身動作；OpenAI 稱已修補，評估者未獨立驗證。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>4. 🟩 NVIDIA：代理 CEO 後第一份財報（11-17）</h3>
+      <ul>
+        <li><strong>FY2027 Q3</strong>（截至 10-25）：營收 <strong>1,158 億美元</strong>（年增 103%、季增 20%）；資料中心 <strong>1,076 億</strong></li>
+        <li><strong>GAAP 稀釋 EPS $2.70</strong>（non-GAAP $2.68）</li>
+        <li><strong>Q4 指引 1,300 億 ±3%</strong>，不計入任何對中資料中心營收</li>
+        <li>FY2028 營收成長預期從約 70% 上調到約 <strong>75%</strong></li>
+        <li><strong>Vera Rubin</strong> 首個量產出貨季營收接近 <strong>200 億</strong></li>
+        <li>Q3 對中 Hopper 營收約 <strong>24 億</strong>，之後已停止相關出貨</li>
+        <li>新增 <strong>1,500 億</strong>回購授權（<strong>9 月</strong>董事會批准，財報揭露）</li>
+      </ul>
+      <p><strong>人事：</strong></p>
+      <ul>
+        <li>Colette Kress 仍兼任代理 CEO 與 CFO，<strong>正式 CEO 尚未選出</strong></li>
+        <li>Harvey C. Jones 任首位董事會主席</li>
+        <li>11-17 法說會上，董事長表示董事會<strong>無意</strong>讓黃仁勳復任 CEO（這是董事會目前立場，不是法律禁令）</li>
+        <li>參院銀行委員會主席 <strong>Tim Scott</strong>：11-12 致函，要求黃仁勳 <strong>12-03</strong>、商務部長 Lutnick <strong>12-10</strong> 作證，否則可能傳喚；<strong>最遲 11-17</strong> Scott 發言人確認黃仁勳同意出席，日期仍在協調</li>
+      </ul>
+    </div>
+    <div class="highlight-card codex-card">
+      <h3>5. 🏛️ 美國政府本週三個動作（11-16～11-18）</h3>
+      <ul>
+        <li><strong>商務部 BIS（11-16 公布、11-19 生效）</strong>：遠端存取先進運算新規，針對透過第三國資料中心繞過晶片管制的安排</li>
+        <li><strong>紐約州檢察長（11-17）</strong>：成立 <strong>ASSET Unit</strong>（AI 安全、標準、執法與透明度），準備執行 RAISE Act</li>
+        <li><strong>加州州長 Newsom（11-18）</strong>：公布強制安全標準的下一步立法建議，包括強制獨立監督、<strong>緊急關閉權</strong>、限制遞迴自我改進的權力（報告日期 11-16）</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>紐約是成立執法單位，不是本週簽署新法</li>
+        <li>加州是立法建議，不是已簽署成法</li>
+        <li>本週沒有找到州長簽署重大 AI 新法的案例</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>6. 💎 Google Gemini 4 Neon（11-18）</h3>
+      <ul>
+        <li>中價位、主打 coding 與 agent；<strong>$3／$15</strong>（每百萬 token），<strong>1M context</strong>；模型 ID <code>gemini-4-neon</code></li>
+        <li>Gemini API（AI Studio）、Gemini app 付費用戶、Antigravity 同步上線</li>
+        <li>加上 W46 的 Carbon、Hydrogen，Gemini 4 已有 Argon、Carbon、Hydrogen、Neon 四個型號</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>7. 🪟 Microsoft Ignite 2026（11-17～11-20）</h3>
+      <ul>
+        <li><strong>GPT-6.2 Astra／Sol 在 Foundry GA</strong></li>
+        <li><strong>MAI Licensed Weights</strong>：授權權重給受信任客戶在自家 Azure 部署——<strong>不是開源</strong></li>
+        <li><strong>AI Transparency Initiative</strong>：40 多個組織，制定獨立驗證 AI 行為的標準</li>
+        <li><strong>Agent 365 Business Analytics</strong>：追蹤 AI 支出，只在 Frontier 早期計畫開放</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>8. 🔎 Hunterbrook 做空 AMD：韌體出現在被列黑名單的浪潮伺服器（11-19）</h3>
+      <ul>
+        <li>Hunterbrook Media 報告：浪潮 IEIT 2025 年 3 月被列入實體清單後，產品仍出現<strong>至少六個</strong>更新版本的 AMD 韌體</li>
+        <li>關聯基金 Hunterbrook Capital 揭露<strong>做空 AMD</strong></li>
+        <li>報告自己明說：這些紀錄<strong>本身不足以證明違反出口法</strong></li>
+        <li>AMD 回應：相關說法錯誤呈現其商業實務與關係</li>
+        <li>股價：盤中最大跌約 <strong>11.2%</strong>（$530.14 → $470.56），<strong>收盤跌 7.72%</strong>（$489.19）</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：做空方發布的報告有利益衝突；目前沒有監管機關行動。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>9. 其他</h3>
+      <ul>
+        <li><strong>Claude 浮水印擴及舊模型（11-16）</strong>：Opus 4.6、Opus 4.5、Sonnet 4.5、Haiku 4.5；限支援平台，非預設 sampling 參數可能不帶浮水印</li>
+        <li><strong>FRONTIER Act（H.R.9925）</strong>：Trahan 11-19 公布更新版逐條摘要，完整條文「未來數週」公布；<strong>沒有舉行法案聽證</strong>。OpenAI 的「速限」方案仍沒有正式條文</li>
+        <li><strong>arXiv 2611.16527（11-12）</strong>：北師大、MSRA、人大用 Claude Opus 4.6、Fable 5.1、GPT-6 Astra 重證《幾何原本》465 個命題，發現 AI 偏好從公理重建、跳過既有中間定理——是<strong>證明風格研究</strong>，不是發現新定理</li>
+        <li><strong>Illumina（11-19）</strong>：贏得 Arc Institute 2026 Virtual Cell Challenge，預測未見細胞類型受基因擾動後的反應——比賽成績，不是臨床成果</li>
+      </ul>
+    </div>
+    <div class="highlight-card codex-card">
+      <h3>🏛️ 政府／監管視角（非美國）</h3>
+      <ul>
+        <li><strong>英國下議院 BIS 委員會（11-18）</strong>：報告 HC 689 建議給 AI 安全監督法定權力（獨立驗證、資訊取得、介入）——是委員會建議，不是政府立法</li>
+        <li><strong>英國 PRA、FCA、英格蘭銀行（11-19）</strong>：聯合發布 AI 相關網路風險與韌性管理實務，補充既有要求、<strong>不新增監管義務</strong></li>
+        <li><strong>英國 Artificial Superintelligence Bill</strong>：原排 11-13 二讀，已在 11-10 撤銷、<strong>改排 11-27</strong></li>
+        <li><strong>英國網安法案</strong>：上議院審完、修正案回下議院；公共服務 AI 失控條款細節將以次級立法處理（政府 11-19 答覆）</li>
+        <li><strong>歐盟 AI Office（11-17）</strong>：徵集面向中小企業的歐洲 AI 解決方案（採用推廣，不是 AI Act 認證）</li>
+        <li><strong>中國網信辦</strong>：11-09 上線「互聯網新技術新應用資訊服務備案系統」；11-06 通報 AI 冒充公眾人物整治，累計清理 <strong>4.7 萬餘條</strong>、處置 <strong>3,961 個</strong>帳號（W46 期間）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🔁</span> 追蹤項目更新</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>本週狀態</th></tr>
+          <tr class="urgent-row"><td><strong>Anthropic IPO</strong></td><td>✅ 11-18 定價 $83、11-19 掛牌、11-20 交割；260 億私募完成</td></tr>
+          <tr><td>NVIDIA 正式 CEO</td><td>未選出；董事會無意讓黃仁勳復任</td></tr>
+          <tr><td>黃仁勳作證</td><td>已同意；12-03 是要求日期，未最終排定</td></tr>
+          <tr><td>非營利組織訴訟</td><td>查無 11-14～11-20 的 TRO 聲請、聽證或答辯</td></tr>
+          <tr><td>五角大廈案全院重審</td><td>未裁定；司法部反對重審（MLex 11-18）</td></tr>
+          <tr><td>ETH 審查</td><td>無最終結論；審查者重申參與不代表背書</td></tr>
+          <tr><td>OpenAI 速限方案</td><td>仍無正式條文</td></tr>
+          <tr><td>Claude Data</td><td>11-20 Enterprise 預設開啟（更正 11-19）</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🧰</span> 工具與模型更新速覽</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>日期</th><th>重點</th></tr>
+          <tr><td>OpenAI 外部評估者進駐</td><td>11-16</td><td>四家；試點</td></tr>
+          <tr><td>Claude 浮水印擴及舊模型</td><td>11-16</td><td>Opus 4.6／4.5、Sonnet 4.5、Haiku 4.5</td></tr>
+          <tr><td>BIS 遠端存取規則</td><td>11-16</td><td>11-19 生效</td></tr>
+          <tr class="urgent-row"><td><strong>GPT-6.2 Astra／Sol</strong></td><td><strong>11-17</strong></td><td>$8/$40、$2/$10；Astra 自我改進 High</td></tr>
+          <tr class="urgent-row"><td><strong>NVIDIA Q3</strong></td><td><strong>11-17</strong></td><td>1,158 億；Q4 指引 1,300 億</td></tr>
+          <tr><td>Microsoft Ignite</td><td>11-17～20</td><td>Foundry GA；MAI 授權權重</td></tr>
+          <tr><td>紐約 ASSET Unit</td><td>11-17</td><td>執法單位</td></tr>
+          <tr class="urgent-row"><td><strong>Anthropic 定價</strong></td><td><strong>11-18</strong></td><td><strong>$83</strong></td></tr>
+          <tr><td>Gemini 4 Neon</td><td>11-18</td><td>$3/$15、1M</td></tr>
+          <tr><td>加州下一步安全標準</td><td>11-18</td><td>立法建議</td></tr>
+          <tr><td>英國 BIS 委員會報告</td><td>11-18</td><td>建議法定權力</td></tr>
+          <tr class="urgent-row"><td><strong>ANT 掛牌</strong></td><td><strong>11-19</strong></td><td>收 $97.17（+17%）</td></tr>
+          <tr><td>Hunterbrook／AMD</td><td>11-19</td><td>收盤 −7.7%</td></tr>
+          <tr><td>FRONTIER Act 更新摘要</td><td>11-19</td><td>無聽證</td></tr>
+          <tr class="urgent-row"><td><strong>IPO 交割</strong></td><td><strong>11-20</strong></td><td>綠鞋全行使；約 935 億</td></tr>
+          <tr><td>Claude Data 預設開啟</td><td>11-20</td><td>Enterprise</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🗂️</span> 依你背景的分類</div>
+    <div class="cat-card">
+      <h4>⚡ AI Coding Assistant</h4>
+      <ul>
+        <li><strong>三個新的中高價選項</strong>：GPT-6.2 Astra（$8/$40，與 Fable 5.2 同價）、Sol（$2/$10）、Gemini 4 Neon（$3/$15）；Codex 已同步上線 6.2</li>
+        <li><strong>AA 指數 Fable 5.2 仍領先 Astra</strong>（65 vs 62），但 coding agent 實際表現要看自己的任務</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🖥️ Local LLM</h4>
+      <ul>
+        <li>本週沒有適合消費級顯卡的新開放權重模型</li>
+        <li><strong>MAI Licensed Weights</strong> 是授權權重，限受信任企業客戶，不是可下載的開源模型</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🛡️ 資安 / Agent</h4>
+      <ul>
+        <li><strong>承包商把個人 Claude Code agent 接上五角大廈系統</strong>：風險在「誰把 agent 接到哪裡」，不在模型本身；公司若沒管 agent 的連線範圍，就會出這種事</li>
+        <li><strong>ChatGPT 錢包</strong>：agent 代購用 token 化卡資料，你的卡號不會交給 agent</li>
+        <li><strong>BIS 堵遠端存取</strong>：透過第三國雲端租用先進 GPU 的路被收緊</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🎓 方法論</h4>
+      <ul>
+        <li><strong>IPO 金額有三個數字</strong>：原始 813 億、綠鞋後 935 億、加上並行私募——報導時要說是哪一個</li>
+        <li><strong>首日漲幅看基準</strong>：開盤 +34% 和收盤 +17% 都對，但隔天收盤只剩 +7%</li>
+        <li><strong>做空報告 ≠ 違法證據</strong>：Hunterbrook 自己寫了「不足以證明違反出口法」</li>
+        <li><strong>「原訂停供」≠「已停供」</strong>：Cursor 案在截止日前被延長</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>📚</span> 來源</div>
+      <p class="significance"><strong>正文事實依據</strong>：Anthropic 官方（IPO 交割公告、浮水印 release notes、Claude Data 支援頁）、SEC EDGAR（Anthropic 424B4、NVIDIA 8-K）、Renaissance Capital、Yahoo Finance、OpenAI 官方（GPT-6.2、embedded assessments、ChatGPT 錢包、Cursor 決策更新）、Artificial Analysis、NVIDIA 官方財報與法說逐字稿、Bloomberg Government、The Hill、NPR／KPBS、Google 官方部落格（Gemini 4 Neon、Intelligent Eyewear）、Microsoft 官方部落格、Hunterbrook 原報告、BIS 公告、紐約州檢察長、加州州長辦公室、英國國會（議事紀錄、Hansard、HC 689）、英格蘭銀行、歐盟執委會、中國網信辦、arXiv、Illumina、WIRED、MLex、CourtListener，以及 <strong>Codex 對 23 組主張的獨立交叉查證</strong>。</p>
+      <p class="significance"></p>
+      <p class="significance"><code>-briefing.md</code> 以本週報正文為來源產出。</p>
+  </section>
+
+  <section>
+    <div class="section-title"><span>👀</span> 下週觀察清單</div>
+      <ul>
+        <li>☐ <strong>ANT 股價</strong>：首週後走勢；12-21 是否正式納入 Nasdaq-100；禁售與分析師首次評等（靜默期約 12 月中結束）</li>
+        <li>☐ <strong>NVIDIA</strong>：正式 CEO 人選；黃仁勳參院作證日期是否定在 12-03</li>
+        <li>☐ <strong>GPT-6.2 Astra</strong>：「自我改進 High」的系統卡細節、外部評估結果</li>
+        <li>☐ <strong>非營利組織訴訟</strong>：是否聲請 TRO、被告回應</li>
+        <li>☐ <strong>五角大廈案</strong>：全院重審裁定</li>
+        <li>☐ <strong>ETH 審查</strong>結論</li>
+        <li>☐ <strong>英國 Artificial Superintelligence Bill 11-27 二讀</strong></li>
+        <li>☐ <strong>白宮「超級智慧」定義立法建議</strong>（約 11-28 期限）</li>
+        <li>☐ <strong>FRONTIER Act</strong> 完整新版條文</li>
+        <li>☐ <strong>Hunterbrook／AMD</strong>：是否有監管行動</li>
+      </ul>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🎯</span> 本週與你高度相關的項目</div>
+      <p><strong>A. Anthropic 上市後，你用的 Claude 不會馬上變</strong></p>
+      <p>上市改變的是公司的資金與揭露義務，不是產品條款；但之後每季財報與 8-K 會公開更多營收、算力與安全事件資訊，這是過去拿不到的。</p>
+      <p><strong>B. OpenAI 第一次明說「這個模型達到自我改進 High，但我們還是發布」</strong></p>
+      <p>這跟 Anthropic 在 S-1/A 改判研發加速門檻「已達到」是同一類訊號：兩家都承認逼近門檻，處理方式是加防護後照常部署。同週加州州長提出的「限制遞迴自我改進權力」就是針對這種情況。</p>
+      <p><strong>C. 本週補報一則前週漏報</strong></p>
+      <p>WIRED 10-29 的承包商 Claude Code agent 事件（W44 期間）——又是「非公司主角、非產品發布」的類型。</p>
+  </section>
+
+  <div class="run-log">
+    <div class="run-log-title">run log</div>
+    <p>Claude WebSearch：<span class="done">完成</span>（IPO 定價／交易、NVIDIA 財報與人事、參院作證、GPT-6.2、OpenAI 外部評估、Gemini、Ignite、Hunterbrook／AMD、非營利訴訟、五角大廈、ETH、速限方案、英國、歐盟、中國、白宮、州長、Claude 新功能、科學發現，含政府／監管方視角）<br>
+      Codex 獨立交叉查證：<span class="done">完成</span>（23 組，原文 <code>D:\AI_study\scratch_codex_w47.txt</code>）<br>
+      撰寫 .md / .html：<span class="done">完成</span><br>
+      NotebookLM Briefing Doc：<span class="done">完成</span><br>
+      Podcast 音檔：<span class="done">完成</span>（podcast_w47.m4a，<code>--length short</code>）</p>
+    <p><strong>QA 紀錄：</strong> 涵蓋期間 2026-11-14~11-20（接續 W46）。11-21 台灣晚上截稿，美國 11-20 交易日已收盤。</p>
+    <p><strong>Codex 查證中的主要修正：</strong><br>
+      1. <strong>IPO 金額</strong>：綠鞋 11-20 全數行使，最終約 935 億，不能只報原始 813.4 億<br>
+      2. <strong>11-20 收盤 $88.91</strong>（我的搜尋沒找到）<br>
+      3. <strong>Nasdaq-100</strong>：是預期，不是正式宣布<br>
+      4. <strong>NVIDIA</strong>：GAAP EPS 是 $2.70（$2.68 是 non-GAAP）；Vera Rubin 近 200 億是營收；1,500 億回購是 9 月批准<br>
+      5. <strong>黃仁勳同意作證</strong>：最遲 11-17 確認，11-18 是再次公開確認<br>
+      6. <strong>Claude Data 預設開啟日是 11-20</strong>，更正 W46 的 11-19<br>
+      7. <strong>Cursor 停供不成立</strong>：OpenAI 11-12 宣布延長<br>
+      8. <strong>五角大廈 agent 事件</strong>：有 WIRED 原始報導，主詞是承包商員工；補報<br>
+      9. <strong>英國 ASI 法案</strong>：11-13 二讀已撤銷、改排 11-27<br>
+      10. <strong>AMD 跌幅</strong>：盤中最大約 11.2%、收盤 7.72%；「13%」不採用<br>
+      11. <strong>清單外補入</strong>：BIS 遠端存取規則、紐約 ASSET Unit、加州下一步安全標準、英國金融監管機構 AI 實務、歐盟 AI Office 徵集、Illumina</p>
+    <p><strong>未採用的 Codex 說法：</strong> TSMC Partners 私募金額 Codex 寫 15 億，但七家合計須等於 260 億（100+100+25+10×3+5），與 S-1/A #2 的 5 億一致，維持 5 億。</p>
+  </div>
+
+</div>
+</body>
+</html>
