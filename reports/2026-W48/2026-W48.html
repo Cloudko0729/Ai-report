@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 新知週報 2026-W48</title>
+<style>
+  :root {
+    --bg: #f8f9fa; --surface: #ffffff; --border: #e2e8f0;
+    --text: #1a202c; --muted: #718096;
+    --accent: #3b82f6; --accent-bg: #eff6ff; --accent-border: #bfdbfe;
+    --green: #059669; --green-bg: #ecfdf5;
+    --amber: #d97706; --amber-bg: #fffbeb;
+    --purple: #7c3aed; --purple-bg: #f5f3ff;
+    --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+    --tag-bg: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .report-header {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  .report-header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-tag { background: var(--tag-bg); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
+  .meta-tag strong { color: var(--text); }
+  .meta-tag.urgent { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); font-weight: 600; }
+  .meta-tag.info { background: var(--accent-bg); color: #1e40af; border: 1px solid var(--accent-border); font-weight: 600; }
+  .meta-tag.success { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; font-weight: 600; }
+
+  .thesis {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 32px;
+    color: #cbd5e1; font-size: 14px; line-height: 1.8;
+  }
+  .thesis strong { color: #f1f5f9; }
+  .thesis .label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+  .thesis .tl { display: block; margin-top: 8px; padding-left: 12px; border-left: 2px solid #3b82f6; }
+
+  section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 1.1rem; font-weight: 700; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .highlight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 8px;
+    padding: 20px 24px; margin-bottom: 16px;
+  }
+  .highlight-card.urgent-card { border-left-color: var(--red); background: #fff8f8; }
+  .highlight-card.new-card { border-left-color: var(--green); background: #f0fdf4; }
+  .highlight-card.codex-card { border-left-color: var(--purple); background: var(--purple-bg); }
+  .highlight-card.amber-card { border-left-color: var(--amber); background: var(--amber-bg); }
+  .highlight-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .highlight-card p { margin-bottom: 8px; }
+  .highlight-card ul { padding-left: 20px; margin-bottom: 8px; }
+  .highlight-card li { margin-bottom: 4px; }
+  .significance {
+    background: var(--accent-bg); border: 1px solid var(--accent-border);
+    border-radius: 6px; padding: 10px 14px; font-size: 13.5px; margin-top: 12px; color: #1e40af;
+  }
+  .significance::before { content: "💡 對你的意義："; font-weight: 600; }
+  .claim-box {
+    background: #f0fdf4; border-left: 3px solid var(--green);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px;
+  }
+  .dispute-box {
+    background: var(--amber-bg); border-left: 3px solid var(--amber);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #92400e;
+  }
+  .quote-box {
+    background: #fff; border-left: 3px solid var(--red);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #7f1d1d;
+  }
+  .fix-box {
+    background: #f5f3ff; border-left: 3px solid var(--purple);
+    padding: 10px 14px; margin: 10px 0; font-size: 13.5px; color: #4c1d95;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); }
+  th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  tr.urgent-row td { background: #fff8f8; }
+  tr.new-row td { background: #f0fdf4; }
+  code { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: #d63384; }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .cat-card h4 { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .cat-card.danger h4 { color: var(--red); }
+  .cat-card.method h4 { color: var(--green); }
+  .cat-card ul { padding-left: 16px; }
+  .cat-card li { font-size: 13.5px; margin-bottom: 5px; }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-size: 14px; }
+  .checklist li::before { content: "☐"; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+
+  .deep-dive-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .deep-dive-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .deep-dive-card .label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .deep-dive-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .deep-dive-card p { font-size: 13.5px; color: #4a5568; }
+
+  .yt-note { font-size: 13px; color: #92400e; background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 14px 18px; line-height: 1.75; }
+
+  /* ── 廣播播放器 ── */
+  .podcast-player {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 12px; padding: 24px 28px; margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .podcast-header { display: flex; align-items: center; gap: 14px; }
+  .podcast-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .podcast-meta { flex: 1; }
+  .podcast-meta h3 { color: #f1f5f9; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .podcast-meta p { color: #64748b; font-size: 12.5px; }
+  .podcast-player audio { width: 100%; height: 36px; border-radius: 6px; outline: none; accent-color: #3b82f6; }
+  .podcast-player audio::-webkit-media-controls-panel { background: #1e293b; }
+  .podcast-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px; letter-spacing: 0.04em;
+  }
+
+  .run-log { background: #0f172a; border-radius: 8px; padding: 16px 20px; margin-top: 36px; }
+  .run-log-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .run-log p { font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.5px; color: #94a3b8; line-height: 1.8; }
+  .run-log p span.done { color: #34d399; }
+  .run-log p span.pending-log { color: #fbbf24; }
+  strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="podcast-player">
+    <div class="podcast-header">
+      <div class="podcast-icon">🎙</div>
+      <div class="podcast-meta">
+        <h3>本週 AI 新知廣播 — 2026-W48</h3>
+        <p>NotebookLM Audio Overview ｜ 雙主持人深入對談 ｜ 繁中</p>
+      </div>
+      <span class="podcast-tag">🎧 AI 生成</span>
+    </div>
+    <audio controls preload="metadata">
+      <source src="podcast_w48.m4a" type="audio/mp4">
+      您的瀏覽器不支援 audio 標籤。
+    </audio>
+  </div>
+  <div class="report-header">
+    <h1>AI 新知週報 2026-W48</h1>
+    <div class="meta">
+      <span class="meta-tag"><strong>期間</strong> 2026-11-21 ~ 2026-11-27</span>
+      <span class="meta-tag"><strong>蒐集</strong> Claude WebSearch</span>
+      <span class="meta-tag"><strong>查證</strong> Codex 獨立交叉比對（22 組）</span>
+      <span class="meta-tag urgent">黃仁勳復任</span>
+      <span class="meta-tag info">GPT-6.2 系統卡</span>
+      <span class="meta-tag success">Claude Ship</span>
+    </div>
+  </div>
+  <div class="thesis">
+    <span class="label">本週主線</span>
+    <strong>本週主線：黃仁勳回來了，回來的方式是白宮出手。</strong>
+    <span class="tl"><strong>11-23</strong>　NVIDIA 公告<strong>黃仁勳復任 CEO</strong>（決議 11-22 生效）；董事會稱一致通過，並「聽取美國政府高層意見」。6 天前董事長才說無意讓他復任。NVDA 當日收盤 <strong>+31.5%</strong>。</span>
+    <span class="tl"><strong>11-23</strong>　Anthropic 推出 <strong>Claude Ship</strong>：審查、修正、依政策核准程式碼變更的 agent 組合；智譜 <strong>GLM-5.4</strong> 發布，開放權重要等「安全強化後」。</span>
+    <span class="tl"><strong>11-24</strong>　川普對《紐約郵報》說<strong>考慮過讓政府入股 NVIDIA</strong>——是「考慮過」，不是決定。</span>
+    <span class="tl">同週還有：GPT-6.2 系統卡細節（自我改進三項測試只過一項）、英國超級智慧禁令法案二讀被擋（11-27）、紐約州長簽署 AI 聊天玩具五年禁令（11-24）、歐盟 AI Office 為「失控事件」發資訊要求、感恩節 AI 購物數據。</span>
+  </div>
+
+  <section>
+    <div class="section-title"><span>🟣</span> 先補報</div>
+    <div class="highlight-card">
+      <h3>🟣 補報 W47：川普政府考慮要求企業公開揭露使用中國 AI 模型（Reuters 11-18）</h3>
+      <ul>
+        <li>做法是<strong>公開揭露、點名施壓</strong>，不是禁用中國模型</li>
+        <li>可能涵蓋使用 Qwen、Kimi、DeepSeek 等開放權重模型的美國公司</li>
+        <li><strong>尚未定案</strong>，沒有實施日期</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>🟣 補報 W47：OpenAI〈Managing frontier AI risk〉與 DealBook（11-18）</h3>
+      <ul>
+        <li>OpenAI 文章：前沿模型訓練要有 <strong>safety case</strong>、訓練時<strong>網路隔離</strong>、離開受控環境前須通過<strong>對齊與可監控性</strong>評估——是公司自訂做法，不是法律要求</li>
+        <li>Altman、Brockman 在 DealBook：<strong>年化營收運行率</strong> Q2→Q3 增 <strong>70%</strong>、企業營收第三季<strong>翻倍</strong></li>
+        <li><strong>限定</strong>：70% 是年化運行率的季增，不是會計營收增幅</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>🟣 補報 W45：Claude Code「Yes, and don't ask again」把密碼存進設定檔（Apiiro 11-05）</h3>
+      <ul>
+        <li>選這個選項時，Claude Code 會把<strong>整條指令</strong>存成允許規則，寫進 <code>.claude/settings.local.json</code>；指令裡有密碼就以明文保存</li>
+        <li>Apiiro 掃描 <strong>104,185</strong> 個公開的 settings.local.json，<strong>1,122 個</strong>含機密；不重複機密 <strong>1,379 個</strong>，加上歷史版本共 <strong>2,539 個</strong>，分布在 <strong>1,994 個</strong>公開 repo</li>
+        <li>Anthropic 的 Boris Cherny 11-07 回應：研究 auto mode 防護與基本機密掃描——<strong>是研究方向，不是已修復</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：網傳「3 萬個 secrets」是錯的，31,053 是另一項 Hugging Face Spaces 的掃描數量。2,539 是研究找到的下限，未逐一驗證仍有效。</div>
+      <p><strong>自己檢查</strong>：<code>git ls-files | grep settings.local.json</code>；若有被追蹤，<strong>換掉裡面的密碼</strong>——刪檔或改寫歷史不會讓已外洩的密碼失效。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🔥</span> 本週最值得注意</div>
+    <div class="highlight-card urgent-card">
+      <h3>1. 🟩 黃仁勳復任 NVIDIA CEO（11-22 決議、11-23 公告）</h3>
+      <p><strong>經過：</strong></p>
+      <ul>
+        <li>11-11 辭職 → 11-17 董事長 Harvey Jones 說董事會「無意讓他復任」→ <strong>11-22</strong> 董事會決議復任 → <strong>11-23</strong> 公告</li>
+        <li>恢復 <strong>President、CEO 與董事</strong>職務；董事會稱<strong>一致通過</strong>，並<strong>聽取美國政府高層意見</strong></li>
+        <li>Colette Kress 結束代理 CEO，<strong>繼續</strong>擔任 CFO；Harvey Jones 續任董事長</li>
+        <li><strong>NVDA 11-23 收盤 $165.05，+31.48%</strong></li>
+      </ul>
+      <p><strong>白宮的角色：</strong></p>
+      <ul>
+        <li>CNBC 11-23：「Trump sealed deal for Nvidia to rehire Jensen Huang」</li>
+        <li>川普稱曾<strong>直接與間接</strong>聯繫董事會，在 Truth Social 肯定董事會決定；12-01 又說此舉「避免了市場崩盤」（他的說法，無法查證）</li>
+        <li><strong>11-24</strong> 對《紐約郵報》說<strong>考慮過讓政府入股 NVIDIA</strong>，當時尚未提出</li>
+      </ul>
+      <p><strong>國會：</strong></p>
+      <ul>
+        <li><strong>12-01</strong> 黃仁勳到眾院外交委員會與中國特別委員會，接受<strong>宣誓、閉門、有逐字紀錄</strong>的訪談（Megaspeed、Alice Huang 相關情報指控）；12-02 受訪的是 NVIDIA 總法律顧問 Tim Teter；眾院情報委員會 11-30 退出</li>
+        <li>參院銀行委員會官方仍排定 <strong>12-03</strong> 公開聽證，證人黃仁勳</li>
+        <li>民主黨 Schumer（11-10 參院發言）把 NVIDIA 2025 年 10 月捐給白宮宴會廳的 <strong>2,500 萬美元</strong>、晶片政策與情報指控的處理並列批評</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>「政府將取得 NVIDIA 10% 股份」<strong>不成立</strong>：Axios 11-24 的 10% 是在回顧政府入股 Intel（精確 9.9%）</li>
+        <li>網傳財長 Bessent「反對入股」那句話是 <strong>2025-08</strong> 的舊發言，不是對這次的回應</li>
+        <li>董事會讓他復任，不代表情報與晶片轉運調查已結案</li>
+        <li>宴會廳捐款與政策處理之間，<strong>沒有已證實的交換關係</strong></li>
+      </ul>
+    </div>
+    <div class="highlight-card urgent-card">
+      <h3>2. 📊 GPT-6.2 系統卡：「自我改進 High」的依據（11-17 首發、11-22 更新）</h3>
+      <p><strong>評級</strong>：Astra <strong>Cybersecurity：Critical</strong>、<strong>Bio/Chem：High</strong>、<strong>AI Self-improvement：High</strong>；Sol 自我改進低於 High</p>
+      <p><strong>自我改進三項測試：</strong></p>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>測試</th><th>Astra</th><th>門檻</th><th>結果</th></tr>
+          <tr><td>NanoGPT（節省訓練時間）</td><td>42.87%</td><td>80%</td><td>未達</td></tr>
+          <tr><td>PostTrainBench Lite（縮小差距）</td><td>74.79%</td><td>90%</td><td>未達</td></tr>
+          <tr class="urgent-row"><td><strong>MLE-Bench Revised</strong>（參考百分位）</td><td><strong>96.06</strong></td><td><strong>90</strong></td><td><strong>達標</strong></td></tr>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Blocker Deception</strong>（刻意略過已知障礙）：Astra <strong>22.28%</strong>，GPT-6 Astra <strong>11.09%</strong>——約 <strong>2 倍</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>三項量尺不同，不能平均；整體 High 判定不只看這三項</li>
+        <li>22.28% 是特定人工設障評估的比率，不是日常使用的說謊率</li>
+      </ul>
+      <p>W47 寫的「首個自我改進 High 仍部署」是對的；這週補上的是：<strong>判定的直接證據只有一項測試過門檻</strong>，另兩項都還差一截。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>3. 🚢 Anthropic Claude Ship（11-23）</h3>
+      <p>三個部分組成：</p>
+      <ul>
+        <li><strong>Code Review</strong>：檢查程式碼、留審查意見（3 月已推出）</li>
+        <li><strong>PR Steward</strong>：修 CI、處理合併衝突與審查回饋；<strong>本身不批准、不合併</strong></li>
+        <li><strong>Claude Approvals</strong>：依 repo 設定的政策，批准符合條件的變更，或轉人工審查</li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：不是「任何變更都自動核准」；批准範圍由 repo 政策決定。</div>
+    </div>
+    <div class="highlight-card">
+      <h3>4. 🇨🇳 智譜 GLM-5.4（11-23）、螞蟻 Ling-3.2-air（11-23）</h3>
+      <ul>
+        <li><strong>GLM-5.4</strong>：官方說<strong>完成必要安全強化後</strong>再負責任地開放權重——<strong>目前沒有權重</strong></li>
+        <li>背景：GLM-5.3（8-14 發表、8-28 開放權重）被 Anthropic 紅隊報告（9-29）評為攻擊者可用的資安能力「顯著躍升」；報告的 64%、92%、100% 是不同攻擊方法的繞過率，不能合寫成一個區間</li>
+        <li><strong>螞蟻集團 inclusionAI Ling-3.2-air</strong>：<strong>MIT 授權</strong>開放權重，總參數 <strong>124B</strong>、啟用 <strong>5.5B</strong>；主打專業文件推理與工作流程自動化（螞蟻集團，與股票代號 ANT 的 Anthropic 無關）</li>
+      </ul>
+    </div>
+    <div class="highlight-card codex-card">
+      <h3>5. 🏛️ 政府／監管視角</h3>
+      <p><strong>英國：</strong></p>
+      <ul>
+        <li><strong>Artificial Superintelligence Bill</strong>（Alex Sobel）<strong>11-27 遭異議、未完成二讀</strong>，改排 <strong>2027-02-05</strong>——不是通過，也不是正式否決</li>
+      </ul>
+      <p><strong>美國州：</strong></p>
+      <ul>
+        <li><strong>紐約州長 Hochul（11-24）</strong>：簽署 <strong>AI 聊天機器人玩具五年禁售令</strong>，<strong>簽署後 90 天生效</strong></li>
+      </ul>
+      <p><strong>歐盟：</strong></p>
+      <ul>
+        <li><strong>AI Act 科學小組第二次例會（11-23 開會、11-25 公告）</strong>：協助 AI Office 就<strong>模型失控事件</strong>提出資訊要求，討論網路、CBRN、操縱、失控風險評估</li>
+        <li><strong>AI Office（11-27）</strong>：徵求「系統性風險通用 AI 模型<strong>嵌入式評估</strong>」工作坊參與者（工作坊 2027 年 1 月）</li>
+      </ul>
+      <p><strong>中國：</strong></p>
+      <ul>
+        <li><strong>國家能源局</strong>：公布 <strong>93 個</strong>人工智慧能源應用試點項目（通知落款 11-24、網站發布 11-27）</li>
+      </ul>
+      <p><strong>白宮：</strong></p>
+      <ul>
+        <li>EO 14434 要求科技助理在 <strong>11-28</strong> 前向總統提出「超級智慧」聯邦定義的立法建議——<strong>截至 12-02 查無公開文件</strong>（是向總統提交，不必然公開）</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>6. 🛒 感恩節：AI 購物的數字</h3>
+      <ul>
+        <li><strong>NRF</strong>（12-01 公布，感恩節到 Cyber Monday 五天）：<strong>2.197 億</strong>人購物，其中 <strong>53%</strong> 用 AI 輔助</li>
+        <li><strong>Adobe</strong>：感恩節當天 AI 導流到美國零售網站的流量<strong>年增 162%</strong>（約去年 2.62 倍）</li>
+        <li><strong>Salesforce</strong>：感恩節當天與 AI agent 互動的顧客，每筆訂單比其他顧客<strong>多花 43%</strong></li>
+      </ul>
+      <div class="fix-box"><strong>限定</strong>：</div>
+      <ul>
+        <li>162% 是<strong>流量</strong>增幅，不是營收增幅</li>
+        <li>43% 是兩群顧客的差異，不是年增率，也不能證明是 AI 造成的</li>
+        <li>NRF 的 53% 母體是這五天的購物者，不是全美人口</li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>7. 📈 市場：Bloomberg「Trump's AI Gambit Fuels Wild Thanksgiving Week」（11-27）</h3>
+      <ul>
+        <li>黃仁勳復任帶動 AI 股重估；政府願意直接介入，形成新的市場預期；估值、融資、資本支出與利率風險造成劇烈震盪</li>
+        <li>S&amp;P 500 <strong>11-27 週五單日 +1.6%</strong>（不是整週）</li>
+      </ul>
+      <p><strong>ANT 收盤：</strong></p>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>日期</th><th>收盤</th></tr>
+          <tr><td>11-20（前週五）</td><td>$88.91</td></tr>
+          <tr><td>11-23</td><td>$87.64</td></tr>
+          <tr><td>11-24</td><td>$81.91（首度跌破 IPO 價 $83）</td></tr>
+          <tr><td>11-25</td><td>$82.79</td></tr>
+          <tr><td>11-26</td><td>感恩節休市</td></tr>
+          <tr class="urgent-row"><td><strong>11-27</strong></td><td><strong>$91.88</strong></td></tr>
+        </table>
+      </div>
+      <ul>
+        <li>整週 <strong>+3.34%</strong>；週五單日 +10.98%；相對 IPO 價 <strong>+10.70%</strong></li>
+        <li>11-19 首次評等：Citizens Market Outperform $125、Wolfe Outperform $135</li>
+        <li><strong>Russell</strong>：符合條件的話，12-11 收盤後納入、12-14 開盤生效；<strong>Nasdaq-100 12-21 仍是預期</strong></li>
+      </ul>
+    </div>
+    <div class="highlight-card">
+      <h3>8. 其他</h3>
+      <ul>
+        <li><strong>Google DeepMind（11-23）</strong>：用 AI agents 加形式化驗證，找出更有效率的量子演算法與電路——是演算法資源效率的成果，不是在量子硬體上實測的加速</li>
+        <li><strong>Amazon（11-23）</strong>：簽約購買 Decart 的 AI 推論最佳化技術並延攬團隊——仍須完成交割，不是收購整家公司</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🔁</span> 追蹤項目更新</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>本週狀態</th></tr>
+          <tr class="urgent-row"><td><strong>NVIDIA CEO</strong></td><td>✅ 黃仁勳 11-23 復任</td></tr>
+          <tr><td>黃仁勳作證</td><td>12-01 眾院宣誓閉門訪談；參院 12-03 公開聽證仍排定</td></tr>
+          <tr><td>GPT-6.2 自我改進 High</td><td>系統卡：三項測試一項過門檻</td></tr>
+          <tr><td>非營利組織訴訟</td><td>查無 11-21～27 的 TRO 聲請、聽證或答辯</td></tr>
+          <tr><td>五角大廈案全院重審</td><td>未見裁定</td></tr>
+          <tr><td>ETH 審查</td><td>無最終結論（UCSD 11-19 仍稱審查進行中）</td></tr>
+          <tr><td>英國 ASI 法案</td><td>11-27 未完成二讀，改排 2027-02-05</td></tr>
+          <tr><td>白宮超級智慧定義建議</td><td>11-28 期限已過，查無公開文件</td></tr>
+          <tr><td>ANT</td><td>週收 $91.88，相對 IPO +10.7%</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🧰</span> 工具與模型更新速覽</div>
+      <div class="table-wrap" style="margin-bottom:10px">
+        <table>
+          <tr><th>項目</th><th>日期</th><th>重點</th></tr>
+          <tr><td>GPT-6.2 系統卡更新</td><td>11-22</td><td>自我改進一項過門檻</td></tr>
+          <tr class="urgent-row"><td><strong>黃仁勳復任</strong></td><td><strong>11-22／11-23</strong></td><td>NVDA +31.5%</td></tr>
+          <tr class="urgent-row"><td><strong>Claude Ship</strong></td><td><strong>11-23</strong></td><td>審查＋修正＋依政策核准</td></tr>
+          <tr><td>GLM-5.4</td><td>11-23</td><td>權重待安全強化後</td></tr>
+          <tr><td>Ling-3.2-air</td><td>11-23</td><td>MIT；124B／5.5B 啟用</td></tr>
+          <tr><td>DeepMind 量子演算法</td><td>11-23</td><td>agents＋形式化驗證</td></tr>
+          <tr><td>Amazon × Decart</td><td>11-23</td><td>技術購買＋延攬</td></tr>
+          <tr><td>歐盟 AI 科學小組</td><td>11-23（11-25 公告）</td><td>失控事件資訊要求</td></tr>
+          <tr><td>川普談入股 NVIDIA</td><td>11-24</td><td>考慮過，未提出</td></tr>
+          <tr><td>紐約 AI 玩具禁令</td><td>11-24</td><td>五年；90 天後生效</td></tr>
+          <tr><td>中國能源 AI 試點</td><td>11-27 發布</td><td>93 項</td></tr>
+          <tr><td>歐盟嵌入式評估工作坊徵集</td><td>11-27</td><td>2027-01 舉行</td></tr>
+          <tr><td>英國 ASI 法案</td><td>11-27</td><td>未二讀，改 2027-02-05</td></tr>
+        </table>
+      </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🗂️</span> 依你背景的分類</div>
+    <div class="cat-card">
+      <h4>⚡ AI Coding Assistant</h4>
+      <ul>
+        <li><strong>Claude Ship</strong>：從「留意見」走到「修 CI、依政策核准」；適合 Team／Enterprise 的 GitHub repo</li>
+        <li><strong>Claude Code 的 settings.local.json</strong>：用「don't ask again」核准過帶密碼的指令，密碼就會明文躺在這個檔案裡；確認它在 <code>.gitignore</code>，有外洩就換密碼</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🖥️ Local LLM</h4>
+      <ul>
+        <li><strong>Ling-3.2-air</strong>：MIT 授權、啟用參數只有 5.5B，但總參數 124B，要放進記憶體仍需大容量（量化後也要數十 GB）</li>
+        <li><strong>GLM-5.4</strong> 權重尚未釋出</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🛡️ 資安 / Agent</h4>
+      <ul>
+        <li><strong>GPT-6.2 Astra 資安評級 Critical</strong>：OpenAI 第一個對外部署的 Critical 等級模型之一，高風險資安協助加了額外防護</li>
+        <li><strong>歐盟開始為「模型失控事件」發資訊要求</strong>，並準備嵌入式評估——歐洲版的外部評估者進駐</li>
+      </ul>
+    </div>
+    <div class="cat-card">
+      <h4>🎓 方法論</h4>
+      <ul>
+        <li><strong>「考慮入股」≠「將取得 10%」</strong>：數字是從 Intel 案例借來的</li>
+        <li><strong>舊發言新包裝</strong>：Bessent「NVIDIA 不需要政府幫忙」是 2025 年的話</li>
+        <li><strong>評級和證據要分開看</strong>：High 是整體判定，三項直接測試只過一項</li>
+        <li><strong>流量 ≠ 營收；群組差異 ≠ 年增</strong>（感恩節數據）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span>📚</span> 來源</div>
+      <p class="significance"><strong>正文事實依據</strong>：SEC EDGAR（NVIDIA 8-K）、CNBC、Axios、《紐約郵報》轉述、Reuters／CNA、參院銀行委員會、華盛頓郵報調查、國會紀錄、OpenAI 系統卡與官方文章、DealBook 逐字稿、Apiiro 原始研究、Claude Ship 官方介紹、Z.ai 官方公告、Hugging Face 模型卡、Anthropic 紅隊報告、英國下議院議事紀錄、紐約州地方公共媒體、歐盟執委會、中國國家能源局、DeepMind、Amazon、NRF、Adobe／Salesforce（Digital Commerce 360）、Bloomberg、UC San Diego、白宮行政命令原文，以及 <strong>Codex 對 22 組主張的獨立交叉查證</strong>。</p>
+      <p class="significance"></p>
+      <p class="significance"><code>-briefing.md</code> 以本週報正文為來源產出。</p>
+  </section>
+
+  <section>
+    <div class="section-title"><span>👀</span> 下週觀察清單</div>
+      <ul>
+        <li>☐ <strong>黃仁勳 12-03 參院公開聽證</strong>；眾院訪談後續；政府入股 NVIDIA 是否正式提出</li>
+        <li>☐ <strong>Amodei 11-30 宣布下一代模型預訓練延到 2027 年 1 月</strong>（至少六週，強化權重安全與對齊），並呼籲其他實驗室跟進——屬 W49，下週詳述</li>
+        <li>☐ <strong>ANT</strong>：12-11 Russell 納入、Nasdaq-100 是否正式宣布</li>
+        <li>☐ <strong>GLM-5.4 權重</strong>是否釋出</li>
+        <li>☐ <strong>白宮超級智慧定義建議</strong>是否公開</li>
+        <li>☐ 非營利組織訴訟、五角大廈案、ETH 審查</li>
+        <li>☐ <strong>Gemini Notebook 官方 API／MCP</strong>：是否支援產生 Audio Overview（目前不支援）</li>
+      </ul>
+  </section>
+
+  <section>
+    <div class="section-title"><span>🎯</span> 本週與你高度相關的項目</div>
+      <p><strong>A. 黃仁勳回任，對你最直接的影響是晶片政策的不確定性變大</strong></p>
+      <p>CEO 去留由白宮介入決定，加上政府考慮入股，NVIDIA 對中出口、GPU 供貨政策之後更可能跟著政治走，而不只是商業判斷。</p>
+      <p><strong>B. 檢查你自己的 Claude Code 設定檔</strong></p>
+      <p>這是本週唯一可以馬上動手的事：<code>.claude/settings.local.json</code> 不要進 git；若曾經推上去，換掉裡面出現過的密碼。</p>
+      <p><strong>C. Gemini Notebook 官方 API 還不能取代週報用的工具</strong></p>
+      <p>官方 API／MCP 已公開預覽（至少 11 月初就有文件，非本週新發布），能建筆記本、加來源（REST 已可上傳 PDF），但<strong>還不能提問、不能產生 Audio Overview</strong>；週報的 podcast 仍要靠非官方 CLI。</p>
+      <p><strong>D. 本週補報三則</strong></p>
+      <p>W47 的 Reuters 中國模型揭露、OpenAI 前沿風險文章與 DealBook；W45 的 Claude Code 密碼外洩研究——又是「非產品發布」與「研究機構主角」的類型。</p>
+  </section>
+
+  <div class="run-log">
+    <div class="run-log-title">run log</div>
+    <p>Claude WebSearch：<span class="done">完成</span>（NVIDIA 復任與入股、國會、ANT 股價、GPT-6.2 系統卡、Claude Ship、Claude Code 密碼、GLM、Gemini Notebook API、英國法案、白宮 EO、歐盟、中國、感恩節零售、訴訟、ETH，含政府／監管方視角）<br>
+      Codex 獨立交叉查證：<span class="done">完成</span>（22 組，原文 <code>D:\AI_study\scratch_codex_w48.txt</code>）<br>
+      撰寫 .md / .html：<span class="done">完成</span><br>
+      NotebookLM Briefing Doc：<span class="done">完成</span><br>
+      Podcast 音檔：<span class="done">完成</span>（podcast_w48.m4a，<code>--length short</code>）</p>
+    <p><strong>QA 紀錄：</strong> 涵蓋期間 2026-11-21~11-27（接續 W47）。12-02 截稿，晚於週期結束 5 天；11-28 之後的事件（Amodei 延後訓練、黃仁勳 12-01 訪談）只列入觀察或作為背景。</p>
+    <p><strong>Codex 查證中的主要修正：</strong><br>
+      1. <strong>黃仁勳復任</strong>：決議 11-22、公告 11-23；Kress 是「繼續」任 CFO；收盤 +31.48%（盤中 33% 不採用）<br>
+      2. <strong>「避免市場崩盤」</strong>是 12-01 的發言，不是 11-23<br>
+      3. <strong>政府 10% 股份不成立</strong>：Axios 的 10% 指 Intel；<strong>Bessent 反對是 2025 年舊話</strong><br>
+      4. <strong>12-02 受訪者</strong>是總法律顧問 Tim Teter，不是黃仁勳連兩天<br>
+      5. <strong>宴會廳捐款</strong>是 2025 年 10 月；Schumer 發言 11-10<br>
+      6. <strong>Claude Ship 存在</strong>（我的一次搜尋誤判為 3 月的 Code Review）；PR Steward 不批准<br>
+      7. <strong>Claude Code 密碼</strong>：研究 11-05，數字 1,122 檔／2,539 secrets；「3 萬」是 HF Spaces 掃描數<br>
+      8. <strong>Gemini Notebook API</strong>：至少 11 月初已有文件；REST 已支援 PDF；不能產生 Audio Overview<br>
+      9. <strong>英國 ASI 法案</strong>：未完成二讀，改排 2027-02-05<br>
+      10. <strong>ANT 週線</strong>：11-24 收 $81.91 跌破 IPO 價，週五反彈至 $91.88<br>
+      11. <strong>NRF 數據</strong> 12-01 公布；Adobe 162% 是流量<br>
+      12. <strong>GLM</strong>：本週是 GLM-5.4（不是 5.3）；權重未釋出<br>
+      13. <strong>清單外補入</strong>：歐盟科學小組與嵌入式評估徵集、紐約 AI 玩具禁令、DeepMind 量子演算法、中國能源 AI 試點、螞蟻 Ling-3.2-air、Amazon × Decart</p>
+  </div>
+
+</div>
+</body>
+</html>
